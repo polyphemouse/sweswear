@@ -207,6 +207,8 @@ def brawl():
                 print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
                 print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
                 time.sleep(speed)
+                if player0_hp <= 0:
+                    break
 
     if player0_hp <= 0:
         print("\033[94m" + "Player 2 wins!")
