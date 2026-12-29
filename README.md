@@ -16,7 +16,7 @@ python sweswear.py
 
 - color [color] - changes color
 
-- speed [seconds] - changes AutoSwear speed
+- speed [seconds] - changes AutoSwear and brawl speed
 
 - brawl - two bots will insult each other until one wins
 
