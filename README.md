@@ -18,6 +18,8 @@ python sweswear.py
 
 - speed [seconds] - changes AutoSwear speed
 
+- brawl - two bots will insult each other until one wins
+
 - export [file name] [combo count] - creates a file with insults
 
 - stats - displays statistics
