@@ -158,7 +158,7 @@ def generate():
 
 def swear():
     global gen_counter
-    combo, damage = generate()
+    combo, _ = generate()
     print(color + combo, "\033[0m")
     gen_counter += 1
 
@@ -169,7 +169,7 @@ def export():
         with open(f"{file_name}.txt", "x", encoding="utf-8") as f:
             f.writelines("SweSwear" + "\n\n")
             for _ in range(int(export_count)):
-                combo, damage = generate()
+                combo, _ = generate()
                 f.writelines(combo + "\n")
                 export_counter += 1
 
