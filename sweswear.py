@@ -186,14 +186,15 @@ def brawl():
     attacker = random.choice([0, 1])
   
     print("\033[91m" + "===== SweSwear Brawl =====" + "\n")
-    print("Player 1 vs Player 2!" + "\033[0m" + "\n")
+    time.sleep(1)
+    print("\033[92m" + "Player 1", "\033[0m" + "vs", "\033[94m" + "Player 2!" + "\033[0m" + "\n")
     time.sleep(1)
   
     while player0_hp > 0 and player1_hp > 0:
         for player in [attacker, 1 - attacker]:
             if player == 0:
                 combo0, damage0 = generate()
-                print("Player 1 (" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
+                print("\033[92m" + "Player 1", "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
                 print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
                 player1_hp = max(0, player1_hp - damage0)
                 time.sleep(speed)
@@ -202,13 +203,13 @@ def brawl():
 
             else:
                 combo1, damage1 = generate()
-                print("Player 2 (" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
+                print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
                 print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
                 player0_hp = max(0, player0_hp - damage1)
                 time.sleep(speed)
 
     if player0_hp <= 0:
-        print("\033[92m" + "Player 2 wins!")
+        print("\033[94m" + "Player 2 wins!")
         player1_wins += 1
     else:
         print("\033[92m" + "Player 1 wins!")
@@ -269,7 +270,7 @@ while True:
 
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
-        print("\033[94m" + "Generated combos:" + "\033[91m", gen_counter)
+        print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
         print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
         print("\033[94m" + "Player 1 wins:" + "\033[91m", player0_wins)
         print("\033[94m" + "Player 2 wins:" + "\033[91m", player1_wins)
