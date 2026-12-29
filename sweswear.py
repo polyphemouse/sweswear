@@ -158,7 +158,7 @@ def generate():
 
 def swear():
     global gen_counter
-    combo = generate()
+    combo, damage = generate()
     print(color + combo, "\033[0m")
     gen_counter += 1
 
