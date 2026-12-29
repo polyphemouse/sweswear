@@ -1,9 +1,73 @@
 import random
 import time
 
-swearboard0 = ["Jävla", "Helvetes", "Dumma", "Korkade", "Satans", "Fans", "Din jävla", "Korkade jävla", "Helvetes jävla", "Fucking", "Tröga", "Tröga jävla", "Fittiga", "Fittiga jävla"]
-swearboard1 = ["fitt", "skit", "jävel", "satans", "hor", "CP-", "kuk", "röv", "idiot", "helvetes", "arsel", "gubb", "äckel", "mongo", "troglodyt", "gammel", "ärke", "ung", "snusk", "knull", "snor", "pung"]
-swearboard2 = ["jävel", "satan", "hora", "kuk", "fitta", "hål", "unge", "kärring", "idiot", "stövel", "tratt", "gubbe", "röv", "mongo", "skägg", "pajas", "gamling", "sugare", "hummer", "knullare", "moggis", "balle", "penis"]
+swearboard0 = [
+    ("Jävla", 5),
+    ("Helvetes", 7),
+    ("Dumma", 8),
+    ("Korkade", 10),
+    ("Satans", 6),
+    ("Fans", 3),
+    ("Din jävla", 6),
+    ("Korkade jävla", 12),
+    ("Helvetes jävla", 12),
+    ("Fucking", 5),
+    ("Tröga", 5),
+    ("Tröga jävla", 7),
+    ("Fittiga", 8),
+    ("Fittiga jävla", 12)
+]
+swearboard1 = [
+    ("fitt", 4),
+    ("skit", 2),
+    ("jävel", 3),
+    ("satans", 3),
+    ("hor", 5),
+    ("CP-", 6),
+    ("kuk", 4),
+    ("röv", 3),
+    ("idiot", 6),
+    ("helvetes", 4),
+    ("arsel", 4),
+    ("gubb", 1),
+    ("äckel", 2),
+    ("mongo", 3),
+    ("troglodyt", 4),
+    ("gammel", 2),
+    ("ärke", 3),
+    ("ung", 1),
+    ("snusk", 2),
+    ("knull", 4),
+    ("snor", 2),
+    ("pung", 2)
+]
+swearboard2 = [
+    ("jävel", 3),
+    ("satan", 3),
+    ("hora", 5),
+    ("kuk", 4),
+    ("fitta", 4),
+    ("hål", 1),
+    ("unge", 1),
+    ("kärring", 4),
+    ("idiot", 6),
+    ("stövel", 1),
+    ("tratt", 1),
+    ("gubbe", 2),
+    ("röv", 3),
+    ("mongo", 3),
+    ("skägg", 1),
+    ("pajas", 2),
+    ("gamling", 2),
+    ("sugare", 2),
+    ("hummer", 2),
+    ("knullare", 5),
+    ("moggis", 4),
+    ("balle", 3),
+    ("penis", 3),
+    ("skalle", 2),
+    ("knarkare", 4)
+]
 
 colors = {
     "red": "\033[91m",
@@ -42,8 +106,11 @@ speed = 2
 gen_counter = 0
 export_counter = 0
 export_count = 10
-
-
+player0 = 0
+player1 = 0
+damage = 0
+player0_wins = 0
+player1_wins = 0
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
@@ -68,10 +135,11 @@ splash()
 
 def generate():
     global color
+    global damage
     while True:
-        prefix = random.choice(swearboard0)
-        swear1 = random.choice(swearboard1)
-        swear2 = random.choice(swearboard2)
+        prefix, damage0 = random.choice(swearboard0)
+        swear1, damage1 = random.choice(swearboard1)
+        swear2, damage2 = random.choice(swearboard2)
 
         words = [prefix.lower(), swear1.lower(), swear2.lower()]
 
@@ -86,6 +154,8 @@ def generate():
         if random_color_mode:
             color = random.choice(list(colors.values()))
 
+        damage = damage0 + damage1 + damage2
+      
         return(prefix + " " + swear1 + swear2 + "!")
 
 def swear():
@@ -108,6 +178,42 @@ def export():
 
     except FileExistsError:
         print("\033[91m" + "File already exists!")
+
+def brawl():
+    global damage
+    global player0_wins
+    global player1_wins
+    player0_hp = 100
+    player1_hp = 100
+  
+    print("\033[91m" + "===== SweSwear Brawl =====" + "\n")
+    print("Player 1 vs Player 2!" + "\033[0m" + "\n")
+    time.sleep(0.5)
+  
+    while player0_hp > 0 and player1_hp > 0:
+        combo0 = generate()
+        damage0 = damage
+        print("Player 1 (" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
+        print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
+        player1_hp -= damage0
+        time.sleep(1.5)
+        if player1_hp <= 0:
+            break
+
+        combo1 = generate()
+        damage1 = damage
+        print("Player 2 (" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
+        print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
+        player0_hp -= damage1
+        time.sleep(1.5)
+
+    if player0_hp <= 0:
+        print("\033[92m" + "Player 2 wins!")
+        player1_wins += 1
+    else:
+        print("\033[92m" + "Player 1 wins!")
+        player0_wins += 1
+        
 
 def rickroll():
     time.sleep(1)
@@ -158,10 +264,15 @@ while True:
     elif command.lower() in ["swear", ""]:
         swear()
 
+    elif command.lower() == "brawl":
+        brawl()
+
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
         print("\033[94m" + "Generated combos:" + "\033[91m", gen_counter)
         print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
+        print("\033[94m" + "Player 1 wins:" + "\033[91m", player0_wins)
+        print("\033[94m" + "Player 2 wins:" + "\033[91m", player1_wins)
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
@@ -203,6 +314,7 @@ swear [swear count] - print insults
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
+brawl - two bots will insult each other until one wins
 export [file name] [combo count] - creates a file with insults
 stats - displays statistics
 splash [splash count] - displays random splash texts
