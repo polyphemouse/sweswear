@@ -165,11 +165,11 @@ def swear():
 file_name = "file"
 def export():
     global export_counter
-    combo, damage = generate()
     try:
         with open(f"{file_name}.txt", "x", encoding="utf-8") as f:
             f.writelines("SweSwear" + "\n\n")
             for _ in range(int(export_count)):
+                combo, damage = generate()
                 f.writelines(combo + "\n")
                 export_counter += 1
 
