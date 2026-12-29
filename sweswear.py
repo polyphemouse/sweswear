@@ -102,13 +102,12 @@ colors = {
 
 color = colors["red"]
 random_color_mode = False
-speed = 2
+speed = 1
 gen_counter = 0
 export_counter = 0
 export_count = 10
 player0 = 0
 player1 = 0
-damage = 0
 player0_wins = 0
 player1_wins = 0
 
@@ -135,7 +134,6 @@ splash()
 
 def generate():
     global color
-    global damage
     while True:
         prefix, damage0 = random.choice(swearboard0)
         swear1, damage1 = random.choice(swearboard1)
@@ -156,7 +154,7 @@ def generate():
 
         damage = damage0 + damage1 + damage2
       
-        return(prefix + " " + swear1 + swear2 + "!")
+        return(prefix + " " + swear1 + swear2 + "!", damage)
 
 def swear():
     global gen_counter
@@ -180,32 +178,33 @@ def export():
         print("\033[91m" + "File already exists!")
 
 def brawl():
-    global damage
     global player0_wins
     global player1_wins
     player0_hp = 100
     player1_hp = 100
+    attacker = random.choice([0, 1])
   
     print("\033[91m" + "===== SweSwear Brawl =====" + "\n")
     print("Player 1 vs Player 2!" + "\033[0m" + "\n")
-    time.sleep(0.5)
+    time.sleep(1)
   
     while player0_hp > 0 and player1_hp > 0:
-        combo0 = generate()
-        damage0 = damage
-        print("Player 1 (" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
-        print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
-        player1_hp -= damage0
-        time.sleep(1.5)
-        if player1_hp <= 0:
-            break
+        for player in [attacker, 1 - attacker]:
+            if player == 0:
+                combo0, damage0 = generate()
+                print("Player 1 (" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
+                print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
+                player1_hp = max(0, player1_hp - damage0)
+                time.sleep(speed)
+                if player1_hp <= 0:
+                    break
 
-        combo1 = generate()
-        damage1 = damage
-        print("Player 2 (" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
-        print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
-        player0_hp -= damage1
-        time.sleep(1.5)
+            else:
+                combo1, damage1 = generate()
+                print("Player 2 (" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
+                print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
+                player0_hp = max(0, player0_hp - damage1)
+                time.sleep(speed)
 
     if player0_hp <= 0:
         print("\033[92m" + "Player 2 wins!")
@@ -297,7 +296,7 @@ while True:
 
             if speed <= 0:
                 print("\033[91m" + "AutoSwear speed must be greater than 0!")
-                speed = 2
+                speed = 1
 
             else:
                 print("\033[93m" + f"AutoSwear speed set to {speed} seconds!")
