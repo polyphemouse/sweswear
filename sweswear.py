@@ -312,7 +312,7 @@ while True:
 swear [swear count] - print insults
 autoswear - swears automatically
 color [color] - changes color
-speed [seconds] - changes AutoSwear speed
+speed [seconds] - changes AutoSwear and brawl speed
 brawl - two bots will insult each other until one wins
 export [file name] [combo count] - creates a file with insults
 stats - displays statistics
