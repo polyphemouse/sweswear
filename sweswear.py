@@ -194,18 +194,18 @@ def brawl():
         for player in [attacker, 1 - attacker]:
             if player == 0:
                 combo0, damage0 = generate()
+                player1_hp = max(0, player1_hp - damage0)
                 print("\033[92m" + "Player 1", "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
                 print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
-                player1_hp = max(0, player1_hp - damage0)
                 time.sleep(speed)
                 if player1_hp <= 0:
                     break
 
             else:
                 combo1, damage1 = generate()
+                player0_hp = max(0, player0_hp - damage1)
                 print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
                 print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
-                player0_hp = max(0, player0_hp - damage1)
                 time.sleep(speed)
 
     if player0_hp <= 0:
