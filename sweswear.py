@@ -270,12 +270,34 @@ while True:
     elif command.lower() == "brawl":
         brawl()
 
+    elif command.lower().startswith("brawl "):
+        brawl_count = 1
+        try:
+            brawl_count = int(command[6:])
+            if brawl_count <= 0:
+                print("\033[91m" + "Can't brawl less than once!")
+            else:
+                for i in range(brawl_count):
+                    brawl()
+                    print("")
+                    time.sleep(1)
+
+        except ValueError:
+            print("\033[91m" + "Invalid brawl count!")
+
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
         print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
         print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
         print("\033[94m" + "Player 1 wins:" + "\033[91m", player0_wins)
         print("\033[94m" + "Player 2 wins:" + "\033[91m", player1_wins)
+
+    elif command.lower() == "stats reset":
+        gen_counter = 0
+        export_counter = 0
+        player0_wins = 0
+        player1_wins = 0
+        print("\033[93m" + "Stats reset!")
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
@@ -317,9 +339,10 @@ swear [swear count] - print insults
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear and brawl speed
-brawl - two bots will insult each other until one wins
+brawl [brawl count] - two bots will insult each other until one wins
 export [file name] [combo count] - creates a file with insults
 stats - displays statistics
+stats reset - resets statistics
 splash [splash count] - displays random splash texts
 help - lists all commands
 """)
