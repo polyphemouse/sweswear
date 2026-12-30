@@ -110,6 +110,7 @@ player0 = 0
 player1 = 0
 player0_wins = 0
 player1_wins = 0
+health = 100
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
@@ -181,8 +182,9 @@ def export():
 def brawl():
     global player0_wins
     global player1_wins
-    player0_hp = 100
-    player1_hp = 100
+    global health
+    player0_hp = health
+    player1_hp = health
     attacker = random.choice([0, 1])
   
     print("\033[91m" + "===== SweSwear Brawl =====" + "\n")
@@ -285,6 +287,23 @@ while True:
         except ValueError:
             print("\033[91m" + "Invalid brawl count!")
 
+    elif command.lower().startswith("health "):
+        try:
+            health = float(command[6:])
+
+            if health <= 0:
+                print("\033[91m" + "Health must be greater than 0!")
+                health = 100
+
+            else:
+                print("\033[93m" + f"Health set to{command[6:]}!")
+
+        except ValueError:
+            print("\033[91m" + "Invalid health!")
+
+    elif command.lower() == "health":
+        print("\033[91m" + "Health must be specified!")
+
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
         print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
@@ -321,25 +340,26 @@ while True:
             speed = float(command[6:])
 
             if speed <= 0:
-                print("\033[91m" + "AutoSwear speed must be greater than 0!")
+                print("\033[91m" + "Speed must be greater than 0!")
                 speed = 1
 
             else:
-                print("\033[93m" + f"AutoSwear speed set to {speed} seconds!")
+                print("\033[93m" + f"Speed set to {speed} seconds!")
 
         except ValueError:
             print("\033[91m" + "Invalid speed!")
 
     elif command.lower() == "speed":
-        print("\033[91m" + "AutoSwear speed must be specified!")
+        print("\033[91m" + "Speed must be specified!")
 
     elif command.lower() == "help":
         print("""Commands:
 swear [swear count] - print insults
 autoswear - swears automatically
+brawl [brawl count] - two bots will insult each other until one wins
+health [hp] - changes brawl player health
 color [color] - changes color
 speed [seconds] - changes AutoSwear and brawl speed
-brawl [brawl count] - two bots will insult each other until one wins
 export [file name] [combo count] - creates a file with insults
 stats - displays statistics
 stats reset - resets statistics
