@@ -69,6 +69,28 @@ swearboard2 = [
     ("knarkare", 4)
 ]
 
+nameboard0 = (
+    "Kapten ",
+    "Insult ",
+    "Cock ",
+    "Ass ",
+    "Super ",
+    "Mother ",
+    "Reluctant ",
+    "Stupid "
+)
+nameboard1 = (
+    "Kuk",
+    "Knullaren",
+    "Master",
+    "Sucker",
+    "Eater",
+    "Swearer",
+    "Fucker",
+    "Anarchist",
+    "Retard"
+)
+
 colors = {
     "red": "\033[91m",
     "green": "\033[92m",
@@ -179,6 +201,9 @@ def export():
     except FileExistsError:
         print("\033[91m" + "File already exists!")
 
+def generate_names():
+    return(random.choice(nameboard0) + random.choice(nameboard1))
+
 def brawl():
     global player0_wins
     global player1_wins
@@ -186,10 +211,19 @@ def brawl():
     player0_hp = health
     player1_hp = health
     attacker = random.choice([0, 1])
-  
-    print("\033[91m" + "===== SweSwear Brawl =====" + "\n")
+
+    player0_name = generate_names()
+    player1_name = generate_names()
+    while player1_name == player0_name:
+        player1_name = generate_names()
+        
+    print("\033[91m" + "===== SweSwear Brawl =====" + "\033[0m" + "\n")
+    time.sleep(1.5)
+    print("Player 1,", "\033[92m" + player0_name, "\033[0m" + "!" + "\n")
     time.sleep(1)
-    print("\033[92m" + "Player 1", "\033[0m" + "vs", "\033[94m" + "Player 2!" + "\033[0m" + "\n")
+    print("\033[93m" + "VS" + "\033[0m" + "\n")
+    time.sleep(1)
+    print("Player 2,", "\033[94m" + player1_name, "\033[0m" + "!" + "\n")
     time.sleep(1)
 
     try:
@@ -198,8 +232,8 @@ def brawl():
                 if player == 0:
                     combo0, damage0 = generate()
                     player1_hp = max(0, player1_hp - damage0)
-                    print("\033[92m" + "Player 1", "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
-                    print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
+                    print("\033[92m" + player0_name, "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
+                    print("\033[93m" + player1_name, "took", str(damage0), "damage!" + "\033[0m" + "\n")
                     time.sleep(speed)
                     if player1_hp <= 0:
                         break
@@ -207,17 +241,17 @@ def brawl():
                 else:
                     combo1, damage1 = generate()
                     player0_hp = max(0, player0_hp - damage1)
-                    print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
-                    print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
+                    print("\033[94m" + player1_name, "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
+                    print("\033[93m" + player0_name, "took", str(damage1), "damage!" + "\033[0m" + "\n")
                     time.sleep(speed)
                     if player0_hp <= 0:
                         break
 
         if player0_hp <= 0:
-            print("\033[94m" + "Player 2 wins!")
+            print("\033[94m" + player1_name, "wins!")
             player1_wins += 1
         else:
-            print("\033[92m" + "Player 1 wins!")
+            print("\033[92m" + player0_name, "wins!")
             player0_wins += 1
 
     except KeyboardInterrupt:
