@@ -14,11 +14,13 @@ python sweswear.py
 
 - autoswear - swears automatically
 
+- brawl [brawl count] - two bots will insult each other until one wins
+
+- health [hp] - changes brawl player health
+
 - color [color] - changes color
 
 - speed [seconds] - changes AutoSwear and brawl speed
-
-- brawl [brawl count] - two bots will insult each other until one wins
 
 - export [file name] [combo count] - creates a file with insults
 
