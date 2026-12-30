@@ -191,33 +191,37 @@ def brawl():
     time.sleep(1)
     print("\033[92m" + "Player 1", "\033[0m" + "vs", "\033[94m" + "Player 2!" + "\033[0m" + "\n")
     time.sleep(1)
-  
-    while player0_hp > 0 and player1_hp > 0:
-        for player in [attacker, 1 - attacker]:
-            if player == 0:
-                combo0, damage0 = generate()
-                player1_hp = max(0, player1_hp - damage0)
-                print("\033[92m" + "Player 1", "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
-                print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
-                time.sleep(speed)
-                if player1_hp <= 0:
-                    break
 
-            else:
-                combo1, damage1 = generate()
-                player0_hp = max(0, player0_hp - damage1)
-                print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
-                print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
-                time.sleep(speed)
-                if player0_hp <= 0:
-                    break
+    try:
+        while player0_hp > 0 and player1_hp > 0:
+            for player in [attacker, 1 - attacker]:
+                if player == 0:
+                    combo0, damage0 = generate()
+                    player1_hp = max(0, player1_hp - damage0)
+                    print("\033[92m" + "Player 1", "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
+                    print("\033[93m" + "Player 2 took", str(damage0), "damage!" + "\033[0m" + "\n")
+                    time.sleep(speed)
+                    if player1_hp <= 0:
+                        break
 
-    if player0_hp <= 0:
-        print("\033[94m" + "Player 2 wins!")
-        player1_wins += 1
-    else:
-        print("\033[92m" + "Player 1 wins!")
-        player0_wins += 1
+                else:
+                    combo1, damage1 = generate()
+                    player0_hp = max(0, player0_hp - damage1)
+                    print("\033[94m" + "Player 2", "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
+                    print("\033[93m" + "Player 1 took", str(damage1), "damage!" + "\033[0m" + "\n")
+                    time.sleep(speed)
+                    if player0_hp <= 0:
+                        break
+
+        if player0_hp <= 0:
+            print("\033[94m" + "Player 2 wins!")
+            player1_wins += 1
+        else:
+            print("\033[92m" + "Player 1 wins!")
+            player0_wins += 1
+
+    except KeyboardInterrupt:
+        print("\033[93m" + "\n" + "Brawl stopped!")
         
 
 def rickroll():
