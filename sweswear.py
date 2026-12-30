@@ -77,7 +77,8 @@ nameboard0 = (
     "Super ",
     "Mother ",
     "Reluctant ",
-    "Stupid "
+    "Stupid ",
+    "Dildo "
 )
 nameboard1 = (
     "Kuk",
@@ -88,7 +89,8 @@ nameboard1 = (
     "Swearer",
     "Fucker",
     "Anarchist",
-    "Retard"
+    "Retard",
+    "Knarkare"
 )
 
 colors = {
