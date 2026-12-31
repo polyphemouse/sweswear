@@ -226,10 +226,20 @@ player1_name = generate_names()
 while player1_name == player0_name:
     player1_name = generate_names()
 
+def names():
+    global player0_name
+    global player1_name
+    player0_name = generate_names()
+    player1_name = generate_names()
+    while player1_name == player0_name:
+        player1_name = generate_names()
+
 def brawl():
     global player0_wins
     global player1_wins
     global health
+    global player0_name
+    global player1_name
     player0_hp = health
     player1_hp = health
     attacker = random.choice([0, 1])
@@ -342,6 +352,11 @@ while True:
         except ValueError:
             print("\033[91m" + "Invalid brawl count!")
 
+    elif command.lower() == "names random":
+        names()
+        print("\033[92m" + f"Player 1: {player0_name}")
+        print("\033[94m" + f"Player 2: {player1_name}")
+
     elif command.lower().startswith("health "):
         try:
             health = float(command[6:])
@@ -416,6 +431,7 @@ brawl [brawl count] - two bots will insult each other until one wins
 health [hp] - changes brawl player health
 color [color] - changes color
 speed [seconds] - changes AutoSwear and brawl speed
+names random - generates random player names
 export [file name] [combo count] - creates a file with insults
 stats - displays statistics
 stats reset - resets statistics
