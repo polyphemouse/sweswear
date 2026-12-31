@@ -18,6 +18,8 @@ python sweswear.py
 
 - health [hp] - changes brawl player health
 
+- names random - generates random player names
+
 - color [color] - changes color
 
 - speed [seconds] - changes AutoSwear and brawl speed
