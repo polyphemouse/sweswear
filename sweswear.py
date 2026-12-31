@@ -99,7 +99,8 @@ nameboard1_swe = (
     "Kuk",
     "Knullaren",
     "Knarkare",
-    "Sväraren"
+    "Sväraren",
+    "Runkaren"
 )
 
 colors = {
@@ -140,8 +141,6 @@ gen_counter = 0
 export_counter = 0
 swear_counter = 0
 export_count = 10
-player0 = 0
-player1 = 0
 player0_wins = 0
 player1_wins = 0
 health = 100
@@ -222,6 +221,11 @@ def generate_names():
     else:
         return(random.choice(nameboard0_swe) + random.choice(nameboard1_swe))
 
+player0_name = generate_names()
+player1_name = generate_names()
+while player1_name == player0_name:
+    player1_name = generate_names()
+
 def brawl():
     global player0_wins
     global player1_wins
@@ -229,19 +233,14 @@ def brawl():
     player0_hp = health
     player1_hp = health
     attacker = random.choice([0, 1])
-
-    player0_name = generate_names()
-    player1_name = generate_names()
-    while player1_name == player0_name:
-        player1_name = generate_names()
         
     print("\033[91m" + "===== SweSwear Brawl =====" + "\033[0m" + "\n")
     time.sleep(1.5)
-    print("Player 1,", "\033[92m" + player0_name, "\033[0m" + "!" + "\n")
+    print("Player 1," + "\033[92m", player0_name, "\033[0m" + "!" + "\n")
     time.sleep(1)
     print("\033[93m" + "VS" + "\033[0m" + "\n")
     time.sleep(1)
-    print("Player 2,", "\033[94m" + player1_name, "\033[0m" + "!" + "\n")
+    print("Player 2," + "\033[94m", player1_name, "\033[0m" + "!" + "\n")
     time.sleep(1)
 
     try:
@@ -365,8 +364,8 @@ while True:
         print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
         print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
         print("\033[94m" + "Generated combos:" + "\033[91m", swear_counter)
-        print("\033[94m" + "Player 1 wins:" + "\033[91m", player0_wins)
-        print("\033[94m" + "Player 2 wins:" + "\033[91m", player1_wins)
+        print("\033[94m" + f"{player0_name} wins:" + "\033[91m", player0_wins)
+        print("\033[94m" + f"{player1_name} wins:" + "\033[91m", player1_wins)
 
     elif command.lower() == "stats reset":
         gen_counter = 0
