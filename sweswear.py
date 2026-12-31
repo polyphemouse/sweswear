@@ -70,7 +70,6 @@ swearboard2 = [
 ]
 
 nameboard0 = (
-    "Kapten ",
     "Insult ",
     "Cock ",
     "Ass ",
@@ -78,19 +77,29 @@ nameboard0 = (
     "Mother ",
     "Reluctant ",
     "Stupid ",
-    "Dildo "
+    "Dildo ",
+    "Mega"
 )
 nameboard1 = (
-    "Kuk",
-    "Knullaren",
     "Master",
     "Sucker",
     "Eater",
     "Swearer",
     "Fucker",
     "Anarchist",
-    "Retard",
-    "Knarkare"
+    "Retard"
+)
+nameboard0_swe = (
+    "Kapten ",
+    "Super",
+    "Dildo",
+    "Mega"
+)
+nameboard1_swe = (
+    "Kuk",
+    "Knullaren",
+    "Knarkare",
+    "Sväraren"
 )
 
 colors = {
@@ -129,6 +138,7 @@ random_color_mode = False
 speed = 1
 gen_counter = 0
 export_counter = 0
+swear_counter = 0
 export_count = 10
 player0 = 0
 player1 = 0
@@ -159,6 +169,7 @@ splash()
 
 def generate():
     global color
+    global swear_counter
     while True:
         prefix, damage0 = random.choice(swearboard0)
         swear1, damage1 = random.choice(swearboard1)
@@ -178,7 +189,8 @@ def generate():
             color = random.choice(list(colors.values()))
 
         damage = damage0 + damage1 + damage2
-      
+
+        swear_counter += 1
         return(prefix + " " + swear1 + swear2 + "!", damage)
 
 def swear():
@@ -204,7 +216,11 @@ def export():
         print("\033[91m" + "File already exists!")
 
 def generate_names():
-    return(random.choice(nameboard0) + random.choice(nameboard1))
+    language = random.choice(["swedish", "english"])
+    if language == "english":
+        return(random.choice(nameboard0) + random.choice(nameboard1))
+    else:
+        return(random.choice(nameboard0_swe) + random.choice(nameboard1_swe))
 
 def brawl():
     global player0_wins
@@ -348,6 +364,7 @@ while True:
         print("\033[93m" "===== SweSwear stats =====")
         print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
         print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
+        print("\033[94m" + "Generated combos:" + "\033[91m", swear_counter)
         print("\033[94m" + "Player 1 wins:" + "\033[91m", player0_wins)
         print("\033[94m" + "Player 2 wins:" + "\033[91m", player1_wins)
 
@@ -448,6 +465,21 @@ help - lists all commands
 
     elif command.lower() == "gubbjävel":
         rickroll()
+
+    elif command.lower() == "kaffe":
+        print("""...............:...::.....................
+................:.::....:.................
+..............:.::...::...................
+..............:..::..:.:..................
+...............:.:::::..:.................
+.........???ΞΞIIIII00000ΨΨ###.............
+.........???ΞΞIIIII00000ΨΨ###%%%\.........
+.........:???ΞΞIIII0000ΨΨ###:..|%.........
+..........:???ΞΞIII000ΨΨ###%%%%%/.........
+............:???ΞII00Ψ###:................
+////////;;.. '''''''''':://///////////////
+////////////;::.....::////////////////////
+//////////////////////////////////////////""")
 
     else:
         print("\033[91m" + "Unknown command:", command + "!")
