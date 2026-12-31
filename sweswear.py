@@ -145,9 +145,9 @@ player0_wins = 0
 player1_wins = 0
 health = 100
 
-print("\n" + "\033[94m" + "========================================")
-print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
-print("\033[93m" + "========================================")
+print("\n\033[94m========================================")
+print("\033[91m                S\033[38;5;208mw\033[93me\033[92mS\033[96mw\033[94me\033[95ma\033[38;5;210mr")
+print("\033[93m========================================")
 
 
 def splash():
@@ -156,13 +156,13 @@ def splash():
             lines = [line.strip() for line in file if line.strip()]
 
         if lines:
-            print("\033[38;5;245m" + random.choice(lines).rstrip())
+            print(f"\033[38;5;245m{random.choice(lines).rstrip()}")
 
         else:
-            print("\033[91m" + "splashes.txt is empty!")
+            print("\033[91msplashes.txt is empty!")
 
     except FileNotFoundError:
-        print("\033[91m" + "splashes.txt not found!")
+        print("\033[91msplashes.txt not found!")
 
 splash()
 
@@ -209,7 +209,7 @@ def export():
                 f.writelines(combo + "\n")
                 export_counter += 1
 
-            print("\033[93m" f"Created file '{file_name}.txt' with", export_count, "combos!")
+            print(f"\033[93mCreated file '{file_name}.txt' with, {export_count}, combos!")
 
     except FileExistsError:
         print("\033[91m" + "File already exists!")
@@ -244,13 +244,13 @@ def brawl():
     player1_hp = health
     attacker = random.choice([0, 1])
         
-    print("\033[91m" + "===== SweSwear Brawl =====" + "\033[0m" + "\n")
+    print("\033[91m===== SweSwear Brawl =====\033[0m\n")
     time.sleep(1.5)
-    print("Player 1," + "\033[92m", player0_name, "\033[0m" + "!" + "\n")
+    print(f"Player 1, \033[92m{player0_name}\033[0m!\n")
     time.sleep(1)
-    print("\033[93m" + "VS" + "\033[0m" + "\n")
+    print("\033[93mVS\033[0m\n")
     time.sleep(1)
-    print("Player 2," + "\033[94m", player1_name, "\033[0m" + "!" + "\n")
+    print(f"Player 2, \033[94m{player1_name}\033[0m!\n")
     time.sleep(1)
 
     try:
@@ -259,8 +259,8 @@ def brawl():
                 if player == 0:
                     combo0, damage0 = generate()
                     player1_hp = max(0, player1_hp - damage0)
-                    print("\033[92m" + player0_name, "\033[0m" + "(" + str(player0_hp) + "):" + color, combo0 + "\033[0m")
-                    print("\033[93m" + player1_name, "took", str(damage0), "damage!" + "\033[0m" + "\n")
+                    print(f"\033[92m{player0_name} \033[0m({str(player0_hp)}): {color}{combo0}\033[0m")
+                    print(f"\033[93m{player1_name} took {str(damage0)} damage!\033[0m\n")
                     time.sleep(speed)
                     if player1_hp <= 0:
                         break
@@ -268,67 +268,67 @@ def brawl():
                 else:
                     combo1, damage1 = generate()
                     player0_hp = max(0, player0_hp - damage1)
-                    print("\033[94m" + player1_name, "\033[0m" + "(" + str(player1_hp) + "):" + color, combo1 + "\033[0m")
-                    print("\033[93m" + player0_name, "took", str(damage1), "damage!" + "\033[0m" + "\n")
+                    print(f"\033[94m{player1_name} \033[0m({str(player1_hp)}): {color}{combo1}\033[0m")
+                    print(f"\033[93m{player0_name} took {str(damage1)} damage!\033[0m\n")
                     time.sleep(speed)
                     if player0_hp <= 0:
                         break
 
         if player0_hp <= 0:
-            print("\033[94m" + player1_name, "wins!")
+            print(f"\033[94m{player1_name} wins!")
             player1_wins += 1
         else:
-            print("\033[92m" + player0_name, "wins!")
+            print(f"\033[92m{player0_name} wins!")
             player0_wins += 1
 
     except KeyboardInterrupt:
-        print("\033[93m" + "\n" + "Brawl stopped!")
+        print("\033[93m\nBrawl stopped!")
         
 
 def rickroll():
     time.sleep(1)
-    print("\033[91m" + "Never gonna give you up")
+    print("\033[91mNever gonna give you up")
     time.sleep(2.1)
-    print("\033[38;5;208m" + "Never gonna let you down")
+    print("\033[38;5;208mNever gonna let you down")
     time.sleep(2.3)
-    print("\033[93m" + "Never gonna run around and")
+    print("\033[93mNever gonna run around and")
     time.sleep(2.3)
-    print("\033[92m" + "Desert you")
+    print("\033[92mDesert you")
     time.sleep(1.8)
-    print("\033[96m" + "Never gonna make you cry")
+    print("\033[96mNever gonna make you cry")
     time.sleep(2.1)
-    print("\033[94m" + "Never gonna say goodbye")
+    print("\033[94mNever gonna say goodbye")
     time.sleep(2.4)
-    print("\033[95m" + "Never gonna tell a lie")
+    print("\033[95mNever gonna tell a lie")
     time.sleep(2.4)
-    print("\033[38;5;210m" + "And hurt you")
+    print("\033[38;5;210mAnd hurt you")
     time.sleep(1)
 
 while True:
-    command = input("\n" + "\033[0m" + "Type a command or press ENTER: ")
+    command = input("\n\033[0mType a command or press ENTER: ")
     if command.lower() == "autoswear":
-        print("\033[93m" + "AutoSwear activated!")
+        print("\033[93mAutoSwear activated!")
         time.sleep(1)
         try:
             while True:
                 swear()
                 time.sleep(speed)
         except KeyboardInterrupt:
-            print("\033[93m" + "\n" + "AutoSwear stopped!")
+            print("\033[93m\nAutoSwear stopped!")
 
     elif command.lower().startswith("swear "):
         swear_count = 1
         try:
             swear_count = int(command[6:])
             if swear_count <= 0:
-                print("\033[91m" + "Can't swear less than once!")
+                print("\033[91mCan't swear less than once!")
                 swear_count = 1
             else:
                 for i in range(swear_count):
                     swear()
 
         except ValueError:
-            print("\033[91m" + "Invalid swear count!")
+            print("\033[91mInvalid swear count!")
 
 
     elif command.lower() in ["swear", ""]:
@@ -342,7 +342,7 @@ while True:
         try:
             brawl_count = int(command[6:])
             if brawl_count <= 0:
-                print("\033[91m" + "Can't brawl less than once!")
+                print("\033[91mCan't brawl less than once!")
             else:
                 for i in range(brawl_count):
                     brawl()
@@ -350,58 +350,58 @@ while True:
                     time.sleep(1)
 
         except ValueError:
-            print("\033[91m" + "Invalid brawl count!")
+            print("\033[91mInvalid brawl count!")
 
     elif command.lower() == "names random":
         names()
-        print("\033[92m" + f"Player 1: {player0_name}")
-        print("\033[94m" + f"Player 2: {player1_name}")
+        print(f"\033[92mPlayer 1: {player0_name}")
+        print(f"\033[94mPlayer 2: {player1_name}")
 
     elif command.lower().startswith("health "):
         try:
             health = float(command[6:])
 
             if health <= 0:
-                print("\033[91m" + "Health must be greater than 0!")
+                print("\033[91mHealth must be greater than 0!")
                 health = 100
 
             else:
-                print("\033[93m" + f"Health set to{command[6:]}!")
+                print(f"\033[93mHealth set to{command[6:]}!")
 
         except ValueError:
-            print("\033[91m" + "Invalid health!")
+            print("\033[91mInvalid health!")
 
     elif command.lower() == "health":
-        print("\033[91m" + "Health must be specified!")
+        print("\033[91mHealth must be specified!")
 
     elif command.lower() == "stats":
-        print("\033[93m" "===== SweSwear stats =====")
-        print("\033[94m" + "Printed combos:" + "\033[91m", gen_counter)
-        print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
-        print("\033[94m" + "Generated combos:" + "\033[91m", swear_counter)
-        print("\033[94m" + f"{player0_name} wins:" + "\033[91m", player0_wins)
-        print("\033[94m" + f"{player1_name} wins:" + "\033[91m", player1_wins)
+        print(f"\033[93m===== SweSwear stats =====")
+        print(f"\033[94mPrinted combos:\033[91m{gen_counter}")
+        print(f"\033[94mExported combos:\033[91m {export_counter}")
+        print(f"\033[94mGenerated combos:\033[91m {swear_counter}")
+        print(f"\033[94m{player0_name} wins:\033[91m {player0_wins}")
+        print(f"\033[94m{player1_name} wins:\033[91m {player1_wins}")
 
     elif command.lower() == "stats reset":
         gen_counter = 0
         export_counter = 0
         player0_wins = 0
         player1_wins = 0
-        print("\033[93m" + "Stats reset!")
+        print("\033[93mStatistics reset!")
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
 
         if color_name == "random":
             random_color_mode = True
-            print("\033[93m" + "Random color mode activated!")
+            print("\033[93mRandom color mode activated!")
 
         elif color_name in colors:
             random_color_mode = False
             color = colors[color_name]
-            print("\033[93m" + "Color changed to", color + color_name + "!")
+            print(f"\033[93mColor changed to {color}{color_name}\033[93m!")
         else:
-            print("\033[91m" + "Unknown color!")
+            print("\033[91mUnknown color!")
 
     elif command.lower() == "color":
         print("\033[93m" + "Colors:", "\033[91m" + "red,", "\033[92m" + "green,", "\033[93m" + "yellow,", "\033[94m" + "blue,", "\033[95m" + "purple,", "\033[96m" + "cyan,", "\033[97m" + "white,", "\033[38;5;208m" + "orange,", "\033[38;5;213m" + "pink,", "\033[38;5;198m" + "hotpink,", "\033[38;5;201m" + "magenta,", "\033[38;5;118m" + "lime,", "\033[38;5;22m" + "darkgreen,", "\033[38;5;37m" + "teal,", "\033[38;5;45m" + "turquoise,", "\033[38;5;117m" + "skyblue,", "\033[38;5;17m" + "navy,", "\033[38;5;220m" + "gold,", "\033[38;5;203m" + "coral,", "\033[38;5;210m" + "salmon,", "\033[38;5;135m" + "violet,", "\033[38;5;54m" + "indigo,", "\033[38;5;183m" + "lavender,", "\033[38;5;94m" + "brown,", "\033[38;5;245m" + "grey,", "\033[38;5;250m" + "silver,", "\033[30m" + "black,", "\033[0m" + "default,", "\033[91m" + "r" + "\033[38;5;208m" + "a" + "\033[93m" + "n" + "\033[92m" + "d" + "\033[96m" + "\033[94m" "o" + "\033[95m" + "m!")
@@ -411,17 +411,17 @@ while True:
             speed = float(command[6:])
 
             if speed <= 0:
-                print("\033[91m" + "Speed must be greater than 0!")
+                print("\033[91mSpeed must be greater than 0!")
                 speed = 1
 
             else:
-                print("\033[93m" + f"Speed set to {speed} seconds!")
+                print(f"\033[93mSpeed set to {speed} seconds!")
 
         except ValueError:
-            print("\033[91m" + "Invalid speed!")
+            print("\033[91mInvalid speed!")
 
     elif command.lower() == "speed":
-        print("\033[91m" + "Speed must be specified!")
+        print("\033[91mSpeed must be specified!")
 
     elif command.lower() == "help":
         print("""Commands:
@@ -443,7 +443,7 @@ help - lists all commands
         parts = command.split()
 
         if len(parts) < 3:
-            print("\033[91m" + "Invalid export command!")
+            print("\033[91mInvalid export command!")
 
         else:
             file_name = parts[1] if len(parts) > 1 else None
@@ -452,28 +452,28 @@ help - lists all commands
                 export_count = int(parts[2]) if len(parts) > 2 else 10
 
                 if export_count <= 0:
-                    print("\033[91m" + "Can't export less than 1 combo!")
+                    print("\033[91mCan't export less than 1 combo!")
                     export_count = 10
 
                 else:
                     export()
 
             except ValueError:
-                print("\033[91m" + "Invalid combo count!")
+                print("\033[91mInvalid combo count!")
 
     elif command.lower().startswith("splash "):
         splash_count = 1
         try:
             splash_count = int(command[7:])
             if splash_count <= 0:
-                print("\033[91m" + "Can't display less than 1 splash text!")
+                print("\033[91mCan't display less than 1 splash text!")
                 splash_count = 1
             else:
                 for i in range(splash_count):
                     splash()
 
         except ValueError:
-            print("\033[91m" + "Invalid splash count!")
+            print("\033[91mInvalid splash count!")
 
     elif command.lower() == "splash":
         splash()
@@ -497,4 +497,4 @@ help - lists all commands
 //////////////////////////////////////////""")
 
     else:
-        print("\033[91m" + "Unknown command:", command + "!")
+        print(f"\033[91mUnknown command: {command}!")
