@@ -359,7 +359,7 @@ while True:
 
     elif command.lower().startswith("health "):
         try:
-            health = float(command[6:])
+            health = int(command[6:])
 
             if health <= 0:
                 print("\033[91mHealth must be greater than 0!")
