@@ -195,7 +195,7 @@ def generate():
 def swear():
     global gen_counter
     combo, _ = generate()
-    print(color + combo, "\033[0m")
+    print(f"{color}{combo}\033[0m")
     gen_counter += 1
 
 file_name = "file"
@@ -212,7 +212,7 @@ def export():
             print(f"\033[93mCreated file '{file_name}.txt' with, {export_count}, combos!")
 
     except FileExistsError:
-        print("\033[91m" + "File already exists!")
+        print("\033[91mFile already exists!")
 
 def generate_names():
     language = random.choice(["swedish", "english"])
