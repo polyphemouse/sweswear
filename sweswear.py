@@ -385,6 +385,7 @@ while True:
     elif command.lower() == "stats reset":
         gen_counter = 0
         export_counter = 0
+        swear_counter = 0
         player0_wins = 0
         player1_wins = 0
         print("\033[93mStatistics reset!")
