@@ -376,7 +376,7 @@ while True:
 
     elif command.lower() == "stats":
         print(f"\033[93m===== SweSwear stats =====")
-        print(f"\033[94mPrinted combos:\033[91m{gen_counter}")
+        print(f"\033[94mPrinted combos:\033[91m {gen_counter}")
         print(f"\033[94mExported combos:\033[91m {export_counter}")
         print(f"\033[94mGenerated combos:\033[91m {swear_counter}")
         print(f"\033[94m{player0_name} wins:\033[91m {player0_wins}")
