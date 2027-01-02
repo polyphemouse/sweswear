@@ -438,8 +438,7 @@ stats - displays statistics
 stats reset - resets statistics
 splash [splash count] - displays random splash texts
 help - lists all commands
-exit, quit - exits SweSwear
-""")
+exit, quit - exits SweSwear""")
 
         elif command.lower() == "export" or command.lower().startswith("export "):
             parts = command.split()
