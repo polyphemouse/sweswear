@@ -33,3 +33,5 @@ python sweswear.py
 - splash [splash count] - displays random splash texts
 
 - help - lists all commands
+
+- exit, quit - exits SweSwear
